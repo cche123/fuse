@@ -1,7 +1,6 @@
 "use client";
 
 import { cn, formatCurrency, formatPercent } from "@/lib/utils";
-import { useState } from "react";
 
 const accentMap: Record<string, string> = {
   "Active Tickets": "border-l-[var(--trade-mechanical)]",
@@ -30,8 +29,6 @@ export function MetricCard({
   icon?: React.ComponentType<{ className?: string }>;
   onClick?: () => void;
 }) {
-  const [hovered, setHovered] = useState(false);
-
   const displayValue =
     format === "currency"
       ? formatCurrency(value)
@@ -43,11 +40,9 @@ export function MetricCard({
 
   return (
     <div
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
       onClick={onClick}
       className={cn(
-        "group relative min-h-[132px] border-l-2 bg-surface px-5 py-5 transition-colors",
+        "flex min-h-[156px] flex-col border-l-2 bg-surface px-5 py-5 transition-colors",
         accentMap[label] ?? "border-l-[var(--border-strong)]",
         onClick && "cursor-pointer hover:bg-surface-hover"
       )}
@@ -57,30 +52,25 @@ export function MetricCard({
         {displayValue}
         {unit && <span className="ml-1 font-sans text-sm text-muted">{unit}</span>}
       </p>
-      {trend !== undefined && (
-        <p className="mt-2 text-xs text-muted">
-          <span
-            className={cn(
-              "font-medium",
-              trend >= 0 ? "text-[var(--status-positive)]" : "text-[var(--status-critical)]"
-            )}
-          >
-            {trend >= 0 ? "+" : ""}
-            {trend}%
-          </span>
-          <span className="ml-1.5">vs prior month</span>
-        </p>
-      )}
-      {trendLabel && (
-        <p
-          className={cn(
-            "absolute inset-x-5 bottom-4 text-xs leading-relaxed text-muted transition-opacity duration-200",
-            hovered ? "opacity-100" : "pointer-events-none opacity-0"
-          )}
-        >
-          {trendLabel}
-        </p>
-      )}
+      <div className="mt-auto space-y-1.5 pt-4">
+        {trend !== undefined && (
+          <p className="text-xs text-muted">
+            <span
+              className={cn(
+                "font-medium",
+                trend >= 0 ? "text-[var(--status-positive)]" : "text-[var(--status-critical)]"
+              )}
+            >
+              {trend >= 0 ? "+" : ""}
+              {trend}%
+            </span>
+            <span className="ml-1.5">vs prior month</span>
+          </p>
+        )}
+        {trendLabel && (
+          <p className="text-xs leading-relaxed text-muted">{trendLabel}</p>
+        )}
+      </div>
     </div>
   );
 }

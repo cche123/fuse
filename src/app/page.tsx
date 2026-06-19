@@ -71,12 +71,12 @@ export default function OverviewPage() {
 
       {/* Margin impact banner */}
       <div className="mx-6 flex flex-wrap items-center gap-x-8 gap-y-3 border border-[var(--margin)]/20 bg-[var(--margin-bg)] px-6 py-4 sm:mx-10">
-        <div>
+        <div className="min-w-0">
           <p className="label-editorial text-[var(--margin)]">Margin impact this month</p>
           <p className="mt-1 font-serif text-xl text-[var(--margin)]">+$342K gross margin · 36.8% blended</p>
         </div>
-        <div className="hidden h-8 w-px bg-[var(--border)] md:block" />
-        <p className="text-xs leading-relaxed text-muted">
+        <div className="hidden h-8 w-px shrink-0 bg-[var(--border)] md:block" />
+        <p className="min-w-0 text-xs leading-relaxed text-muted">
           Fuse identified <span className="text-[var(--margin)]">$420K</span> in change order pipeline and{" "}
           <span className="text-[var(--status-ai)]">14 hrs</span> saved on dispatch routing this week.
         </p>
@@ -85,7 +85,7 @@ export default function OverviewPage() {
       <PageContent className="pt-10 sm:pt-12">
         <section>
           <p className="label-editorial mb-4">001 — Platform Metrics</p>
-          <div className="grid grid-cols-1 gap-px border border-[var(--border)] bg-[var(--border)] sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
+          <div className="grid grid-cols-1 gap-px border border-[var(--border)] bg-[var(--border)] sm:grid-cols-2 lg:grid-cols-3">
             <MetricCard
               label="Active Tickets"
               value={summaryMetrics.activeTickets.value}

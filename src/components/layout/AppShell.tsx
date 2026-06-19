@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { FuseAssist } from "./FuseAssist";
 import { Sidebar } from "./Sidebar";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -12,6 +13,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <main key={pathname} className="page-enter ml-64 min-h-screen">
         {children}
       </main>
+      <FuseAssist />
     </div>
   );
 }
